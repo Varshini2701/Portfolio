@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KKVS Varshini — Data Analyst Portfolio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f7f7f5;
+    --bg-info: #e6f1fb;
+    --text-primary: #1a1a1a;
+    --text-secondary: #555;
+    --text-tertiary: #999;
+    --text-info: #185fa5;
+    --border-light: rgba(0,0,0,0.1);
+    --border-mid: rgba(0,0,0,0.18);
+    --border-info: #378add;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-primary: #1c1c1e;
+      --bg-secondary: #2c2c2e;
+      --bg-info: #0c2a45;
+      --text-primary: #f0f0f0;
+      --text-secondary: #aaa;
+      --text-tertiary: #666;
+      --text-info: #85b7eb;
+      --border-light: rgba(255,255,255,0.08);
+      --border-mid: rgba(255,255,255,0.15);
+      --border-info: #378add;
+    }
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  a { text-decoration: none; color: inherit; }
+
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    border-bottom: 0.5px solid var(--border-light);
+    position: sticky; top: 0;
+    background: var(--bg-primary);
+    z-index: 100;
+  }
+  .nav-logo { font-size: 16px; font-weight: 500; }
+  .nav-links { display: flex; gap: 1.75rem; }
+  .nav-links a { font-size: 13px; color: var(--text-secondary); cursor: pointer; transition: color 0.15s; }
+  .nav-links a:hover { color: var(--text-primary); }
+
+  .hero {
+    max-width: 860px; margin: 0 auto;
+    padding: 4rem 2.5rem 3rem;
+    display: flex; align-items: center; gap: 2.5rem;
+    border-bottom: 0.5px solid var(--border-light);
+  }
+  .avatar {
+    width: 96px; height: 96px; border-radius: 50%; flex-shrink: 0;
+    background: var(--bg-info);
+    border: 0.5px solid var(--border-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; font-weight: 500; color: var(--text-info);
+    overflow: hidden;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-name { font-size: 30px; font-weight: 500; margin-bottom: 6px; }
+  .hero-title { font-size: 14px; color: var(--text-secondary); margin-bottom: 12px; }
+  .hero-bio { font-size: 14px; color: var(--text-secondary); line-height: 1.75; max-width: 560px; }
+  .hero-links { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .hero-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; padding: 6px 14px;
+    border: 0.5px solid var(--border-mid);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary); transition: all 0.15s;
+  }
+  .hero-link:hover { background: var(--bg-secondary); color: var(--text-primary); }
+  .hero-link i { font-size: 14px; }
+
+  section {
+    max-width: 860px; margin: 0 auto;
+    padding: 2.75rem 2.5rem;
+    border-bottom: 0.5px solid var(--border-light);
+  }
+  .section-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 1.5rem;
+  }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .skill-card { background: var(--bg-secondary); border-radius: var(--radius-lg); padding: 1rem 1.25rem; }
+  .skill-card-title { font-size: 12px; font-weight: 500; color: var(--text-secondary); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .skill-card-title i { font-size: 15px; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-tag {
+    font-size: 12px; padding: 3px 10px;
+    border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    background: var(--bg-primary);
+  }
+
+  .exp-item { display: flex; gap: 1.25rem; margin-bottom: 1.75rem; }
+  .exp-item:last-child { margin-bottom: 0; }
+  .exp-timeline { display: flex; flex-direction: column; align-items: center; }
+  .exp-dot {
+    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 5px;
+    background: var(--bg-info); border: 2px solid var(--border-info);
+  }
+  .exp-line { width: 1px; flex: 1; background: var(--border-light); margin-top: 4px; }
+  .exp-body { flex: 1; padding-bottom: 1.5rem; }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+  .exp-role { font-size: 15px; font-weight: 500; }
+  .exp-company { font-size: 13px; color: var(--text-info); margin-top: 2px; }
+  .exp-dates { font-size: 12px; color: var(--text-tertiary); }
+  .exp-bullets { padding-left: 1.1rem; }
+  .exp-bullets li { font-size: 13px; color: var(--text-secondary); line-height: 1.75; margin-bottom: 5px; }
+
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .project-card {
+    background: var(--bg-primary);
+    border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-lg); padding: 1.25rem;
+    transition: border-color 0.15s;
+  }
+  .project-card:hover { border-color: var(--border-mid); }
+  .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+  .project-title { font-size: 14px; font-weight: 500; }
+  .project-icon { font-size: 18px; color: var(--text-tertiary); }
+  .project-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.65; margin-bottom: 12px; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .project-tag {
+    font-size: 11px; padding: 2px 9px;
+    background: var(--bg-info); color: var(--text-info);
+    border-radius: var(--radius-md);
+  }
+
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .cert-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 0.75rem 1rem;
+    border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-md);
+  }
+  .cert-icon { font-size: 16px; color: var(--text-info); flex-shrink: 0; margin-top: 1px; }
+  .cert-text { font-size: 13px; color: var(--text-secondary); line-height: 1.4; }
+
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .contact-item {
+    display: flex; align-items: center; gap: 12px; padding: 1rem 1.25rem;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+  }
+  .contact-icon { font-size: 20px; color: var(--text-info); flex-shrink: 0; }
+  .contact-label { font-size: 11px; color: var(--text-tertiary); margin-bottom: 2px; }
+  .contact-value { font-size: 13px; font-weight: 500; }
+
+  .footer {
+    text-align: center; padding: 2rem;
+    font-size: 12px; color: var(--text-tertiary);
+    border-top: 0.5px solid var(--border-light);
+  }
+
+  @media (max-width: 600px) {
+    .nav { padding: 1rem 1.25rem; }
+    .nav-links { gap: 1rem; }
+    .hero { flex-direction: column; align-items: flex-start; padding: 2.5rem 1.25rem 2rem; gap: 1.25rem; }
+    section { padding: 2rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <span class="nav-logo">Varshini</span>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero" id="about">
+  <div class="avatar">
+    <!-- To add your photo, replace the text below with: <img src="your-photo.jpg" alt="Varshini" /> -->
+    KV
+  </div>
+  <div class="hero-text">
+    <div class="hero-name">KKVS Varshini</div>
+    <div class="hero-title">Data Analyst · Accenture · MTech Data Science, BITS Pilani</div>
+    <div class="hero-bio">Data Analyst with 2+ years building end-to-end data solutions — from automated ETL pipelines and API integrations to executive dashboards and predictive models. Most energized when messy, ambiguous data becomes a decision someone can act on.</div>
+    <div class="hero-links">
+      <a class="hero-link" href="mailto:saivarshini2704@gmail.com"><i class="ti ti-mail"></i> saivarshini2704@gmail.com</a>
+      <a class="hero-link" href="https://linkedin.com" target="_blank"><i class="ti ti-brand-linkedin"></i> LinkedIn</a>
+      <a class="hero-link" href="https://github.com" target="_blank"><i class="ti ti-brand-github"></i> GitHub</a>
+      <span class="hero-link"><i class="ti ti-map-pin"></i> Hyderabad, India</span>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-label">Technical Skills</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-title"><i class="ti ti-chart-bar"></i> Analytics & Visualization</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Power BI</span><span class="skill-tag">Tableau</span><span class="skill-tag">Excel</span><span class="skill-tag">KPI Design</span><span class="skill-tag">Dashboards</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title"><i class="ti ti-database"></i> Data Engineering & ETL</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Alteryx</span><span class="skill-tag">Informatica PowerCenter</span><span class="skill-tag">ETL Pipelines</span><span class="skill-tag">Workflow Automation</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title"><i class="ti ti-code"></i> Programming & Querying</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span><span class="skill-tag">SQL</span><span class="skill-tag">MySQL</span><span class="skill-tag">Feature Engineering</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title"><i class="ti ti-cpu"></i> Machine Learning</div>
+      <div class="skill-tags">
+        <span class="skill-tag">XGBoost</span><span class="skill-tag">LSTM</span><span class="skill-tag">TensorFlow/Keras</span><span class="skill-tag">NLP</span><span class="skill-tag">EDA</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title"><i class="ti ti-api"></i> APIs & Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Postman</span><span class="skill-tag">REST APIs</span><span class="skill-tag">DBeaver</span><span class="skill-tag">ServiceNow</span><span class="skill-tag">OpenLM</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title"><i class="ti ti-cloud"></i> Cloud (in progress)</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Azure</span><span class="skill-tag">GCP</span><span class="skill-tag">AWS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <div class="exp-item">
+    <div class="exp-timeline">
+      <div class="exp-dot"></div>
+      <div class="exp-line"></div>
+    </div>
+    <div class="exp-body">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Application Development Analyst</div>
+          <div class="exp-company">Accenture</div>
+        </div>
+        <div class="exp-dates">Nov 2023 – Present</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Designed and automated 5+ recurring Alteryx workflows on weekly schedules, eliminating approximately 5 hours of manual processing per week and improving team bandwidth for higher-value analysis.</li>
+        <li>Built 5 production-grade Power BI dashboards tracking critical business metrics, adopted daily by a 10-person team and senior leadership to support faster, data-driven decisions.</li>
+        <li>Executed daily API validation tests in Postman by calling the OpenLM API and cross-referencing response data against the OpenLM software UI, ensuring data accuracy and consistency across both systems.</li>
+        <li>Enforced end-to-end data validation and reconciliation across source systems, APIs, and reporting layers using SQL and Python, ensuring accuracy across all business-critical reports.</li>
+        <li>Translated ambiguous stakeholder requirements into structured KPIs and interactive dashboards, reducing leadership dependency on manual reporting.</li>
+        <li>Supported cloud migration and data transition activities, coordinating integrity checks to ensure zero disruption to live reporting processes during cutover.</li>
+        <li>Conducted structured EDA to proactively surface anomalies, trends, and business opportunities feeding directly into stakeholder reporting cycles.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-label">Projects</div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-title">Smart Accident Risk Analysis</div>
+        <i class="ti ti-car project-icon"></i>
+      </div>
+      <div class="project-desc">Predictive model to classify accident risk at intersections and highways using XGBoost. Performed feature engineering and EDA to isolate key risk factors. Deployed via Streamlit with Power BI dashboards for real-time risk visualization.</div>
+      <div class="project-tags">
+        <span class="project-tag">XGBoost</span><span class="project-tag">MySQL</span><span class="project-tag">Streamlit</span><span class="project-tag">Power BI</span><span class="project-tag">EDA</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-title">Spam Detection Web App</div>
+        <i class="ti ti-mail-off project-icon"></i>
+      </div>
+      <div class="project-desc">End-to-end NLP spam classifier using LSTM (TensorFlow/Keras). Full text preprocessing pipeline with tokenization, stop word filtering, and sequence padding. Deployed on Streamlit with probability-based predictions.</div>
+      <div class="project-tags">
+        <span class="project-tag">LSTM</span><span class="project-tag">TensorFlow</span><span class="project-tag">NLP</span><span class="project-tag">Streamlit</span><span class="project-tag">Python</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-title">Titanic Data Analysis</div>
+        <i class="ti ti-ship project-icon"></i>
+      </div>
+      <div class="project-desc">EDA on Titanic dataset using Python and Pandas. Automated multi-sheet Excel report covering survivor classifications, fare analysis, and gender-based insights.</div>
+      <div class="project-tags">
+        <span class="project-tag">Python</span><span class="project-tag">Pandas</span><span class="project-tag">EDA</span><span class="project-tag">Excel</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="section-label">Certifications</div>
+  <div class="certs-grid">
+    <div class="cert-item"><i class="ti ti-certificate cert-icon"></i><span class="cert-text">NASSCOM — Data Science</span></div>
+    <div class="cert-item"><i class="ti ti-certificate cert-icon"></i><span class="cert-text">Data Science — State University of New York (SUNY), USA</span></div>
+    <div class="cert-item"><i class="ti ti-certificate cert-icon"></i><span class="cert-text">Informatica PowerCenter</span></div>
+    <div class="cert-item"><i class="ti ti-certificate cert-icon"></i><span class="cert-text">Alteryx Designer</span></div>
+    <div class="cert-item"><i class="ti ti-certificate cert-icon"></i><span class="cert-text">People Leadership — Accenture</span></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <div class="contact-grid">
+    <a class="contact-item" href="mailto:saivarshini2704@gmail.com">
+      <i class="ti ti-mail contact-icon"></i>
+      <div><div class="contact-label">Email</div><div class="contact-value">saivarshini2704@gmail.com</div></div>
+    </a>
+    <a class="contact-item" href="tel:+918317529770">
+      <i class="ti ti-phone contact-icon"></i>
+      <div><div class="contact-label">Phone</div><div class="contact-value">+91 8317529770</div></div>
+    </a>
+    <a class="contact-item" href="https://linkedin.com" target="_blank">
+      <i class="ti ti-brand-linkedin contact-icon"></i>
+      <div><div class="contact-label">LinkedIn</div><div class="contact-value">Update with your URL</div></div>
+    </a>
+    <a class="contact-item" href="https://github.com" target="_blank">
+      <i class="ti ti-brand-github contact-icon"></i>
+      <div><div class="contact-label">GitHub</div><div class="contact-value">Update when live</div></div>
+    </a>
+  </div>
+</section>
+
+<div class="footer">KKVS Varshini · Data Analyst · Hyderabad, India · 2026</div>
+
+</body>
+</html>
